@@ -100,6 +100,11 @@ button:disabled{opacity:.6;cursor:wait}
   background:#fff;border:1.5px solid #dadce0;border-radius:999px;font-weight:600;font-size:1.05rem;
   box-shadow:0 2px 8px rgba(0,0,0,.06);transition:box-shadow .15s ease,border-color .15s ease}
 .gmail-btn:hover{box-shadow:0 4px 16px rgba(0,0,0,.12);border-color:#c3c8f5}
+.gmail-btn[hidden]{display:none}
+.google-btn-wrap{min-height:54px;display:flex;align-items:center;justify-content:center}
+.google-btn-wrap>div{max-width:100%}
+.google-status{text-align:center;color:var(--muted);font-weight:600;margin:10px 0 0;line-height:1.7}
+.google-status[hidden]{display:none}
 .login-note{font-size:.85rem;color:var(--muted);text-align:center;margin:16px 0 0;line-height:1.7}
 .demo-form{margin-top:22px;border-top:1px dashed var(--line);padding-top:20px}
 .demo-form[hidden]{display:none}
@@ -503,29 +508,33 @@ nav.bottom-nav button.active{color:var(--indigo);background:var(--indigo-soft)}
 
   <div class="login-main">
     <div class="login-hero">
-      <h1 data-i18n-html="heroTitle">পাড়ার সেরা <span class="hl">শিক্ষক</span> খুঁজুন, কিংবা নিজের <span class="hl">ছাত্র</span> খুঁজে নিন</h1>
-      <p data-i18n="heroSub">পশ্চিমবঙ্গের শিক্ষক, ছাত্র আর অভিভাবকদের নিজের জায়গা। শিক্ষকরা পোস্ট করেন তাঁদের পড়ানোর ধরন, ডেমো ভিডিও আর ফি — অভিভাবকরা সরাসরি যোগাযোগ করেন WhatsApp-এ।</p>
+      <h1 data-i18n-html="heroTitle">সেরা <span class="hl">শিক্ষক</span> খুঁজুন, কিংবা নিজের <span class="hl">ছাত্র</span> খুঁজে নিন</h1>
+      <p data-i18n="heroSub">শিক্ষক, ছাত্র আর অভিভাবকদের জন্য একটি সাধারণ প্ল্যাটফর্ম — যেখানেই থাকুন। শিক্ষকরা পোস্ট করেন তাঁদের পড়ানোর ধরন, ডেমো ভিডিও আর ফি; অভিভাবকরা সরাসরি যোগাযোগ করেন WhatsApp-এ।</p>
       <div class="hero-chips" id="heroChips"></div>
       <div class="hero-card" aria-hidden="true">
         <div class="who">
           <span class="avatar" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">AC</span>
           <span>
-            <b data-i18n="heroCardName">অনির্বাণ চট্টোপাধ্যায়</b><br>
-            <span class="meta" data-i18n="heroCardMeta">গণিত · বিরাটি · ১২ বছরের অভিজ্ঞতা</span>
+            <b data-i18n="heroCardName">Tr. অনির্বাণ চট্টোপাধ্যায়</b><br>
+            <span class="meta" data-i18n="heroCardMeta">গণিত · ১২ বছরের অভিজ্ঞতা</span>
           </span>
           <span class="badge-role badge-teacher" data-i18n="teacher">শিক্ষক</span>
         </div>
-        <p data-i18n="heroCardText">“মাধ্যমিক গণিতে ভয় নয় — প্রতিদিনের ছোট ছোট অনুশীলনেই ৯০+ নম্বর। প্রথম ডেমো ক্লাস সম্পূর্ণ ফ্রি!”</p>
+        <p data-i18n="heroCardText">“বোর্ড পরীক্ষার গণিতে ভয় নয় — প্রতিদিনের ছোট ছোট অনুশীলনেই ৯০+ নম্বর। প্রথম ডেমো ক্লাস সম্পূর্ণ ফ্রি!”</p>
       </div>
     </div>
 
     <div class="login-card">
       <h2 id="loginTitleEl" data-i18n="loginTitle">স্বাগতম!</h2>
-      <p class="sub" id="loginSubEl" data-i18n="loginSub">Gmail দিয়ে লগইন করে ফিডে ঢুকুন — পোস্ট করুন, শিক্ষক খুঁজুন, সরাসরি কথা বলুন।</p>
-      <button type="button" class="gmail-btn" id="gmailBtn">
-        <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-        <span data-i18n="gmailBtn">Gmail দিয়ে লগইন করুন</span>
-      </button>
+      <p class="sub" id="loginSubEl" data-i18n="loginSub">Google দিয়ে লগইন করে ফিডে ঢুকুন — পোস্ট করুন, শিক্ষক খুঁজুন, সরাসরি কথা বলুন।</p>
+      <div id="googleLoginWrap">
+        <div class="google-btn-wrap" id="googleBtn" aria-label="Google sign-in"></div>
+        <button type="button" class="gmail-btn" id="gmailBtn" hidden>
+          <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+          <span data-i18n="gmailBtn">Google দিয়ে লগইন করুন</span>
+        </button>
+        <p class="google-status" id="googleStatus" aria-live="polite" hidden></p>
+      </div>
 
       <form class="demo-form" id="setupForm" hidden novalidate>
         <p class="setup-hello" id="setupHello"></p>
@@ -539,7 +548,7 @@ nav.bottom-nav button.active{color:var(--indigo);background:var(--indigo-soft)}
         </div>
         <div class="field">
           <label for="suArea" data-i18n="area">এলাকা</label>
-          <input id="suArea" type="text" data-i18n-ph="areaPh" placeholder="যেমন: বিরাটি, কলকাতা">
+          <input id="suArea" type="text" data-i18n-ph="areaPh" placeholder="যেমন: আপনার এলাকা, শহর — বা অনলাইন">
         </div>
         <div id="suTeacherFields">
           <div class="field">
@@ -558,10 +567,10 @@ nav.bottom-nav button.active{color:var(--indigo);background:var(--indigo-soft)}
         <button type="submit" class="btn btn-primary" id="setupBtn" style="width:100%" data-i18n="startBtn">শুরু করুন</button>
       </form>
 
-      <p class="login-note" data-i18n="loginNote">আপনার Gmail দিয়েই নিরাপদ লগইন — আলাদা পাসওয়ার্ড লাগবে না। প্রথমবার এলে ছোট্ট একটি প্রোফাইল বানাতে হবে।</p>
+      <p class="login-note" data-i18n="loginNote">আপনার Google অ্যাকাউন্ট দিয়েই নিরাপদ লগইন — আলাদা পাসওয়ার্ড লাগবে না। প্রথমবার এলে ছোট্ট একটি প্রোফাইল বানাতে হবে।</p>
     </div>
   </div>
-  <p class="login-foot"><span data-i18n="loginFoot">বিরাটি · নিমতা · ব্যারাকপুর · দমদম · সল্টলেক · হাওড়া · বর্ধমান — সারা পশ্চিমবঙ্গ জুড়ে</span><br><b style="color:var(--violet)">SSC INSIGHT Bengali</b> <span data-i18n="familyLine">পরিবারের একটি উদ্যোগ</span></p>
+  <p class="login-foot"><span data-i18n="loginFoot">শিক্ষক · ছাত্র · অভিভাবক — সবার জন্য একটি প্ল্যাটফর্ম</span><br><b style="color:var(--violet)">SSC INSIGHT Bengali</b> <span data-i18n="familyLine">পরিবারের একটি উদ্যোগ</span></p>
 </div>
 
 <!-- ================= APP ================= -->
@@ -650,7 +659,7 @@ nav.bottom-nav button.active{color:var(--indigo);background:var(--indigo-soft)}
             </div>
             <div class="field">
               <label for="pfArea" data-i18n="area">এলাকা</label>
-              <input id="pfArea" type="text" data-i18n-ph="areaPh" placeholder="যেমন: বিরাটি, কলকাতা">
+              <input id="pfArea" type="text" data-i18n-ph="areaPh" placeholder="যেমন: আপনার এলাকা, শহর — বা অনলাইন">
             </div>
             <div class="field full">
               <label for="pfFees" id="pfFeesLabel">মাসিক ফি (₹)</label>
@@ -689,7 +698,7 @@ nav.bottom-nav button.active{color:var(--indigo);background:var(--indigo-soft)}
     <!-- FIND TEACHERS -->
     <section class="screen" id="screen-teachers">
       <h2 class="screen-title" data-i18n="teachersTitle">শিক্ষক খুঁজুন</h2>
-      <p class="screen-sub" data-i18n="teachersSub">বিষয়, শ্রেণি আর এলাকা অনুযায়ী শিক্ষক বেছে নিন</p>
+      <p class="screen-sub" data-i18n="teachersSub">বিষয়, শ্রেণি আর এলাকা বা পড়ানোর মাধ্যম অনুযায়ী শিক্ষক বেছে নিন</p>
       <div class="teacher-tools">
         <div class="field search-field">
           <label for="tfSearch" data-i18n="searchLabel">খুঁজুন</label>
@@ -752,7 +761,7 @@ nav.bottom-nav button.active{color:var(--indigo);background:var(--indigo-soft)}
               </div>
               <div class="field">
                 <label for="prArea" data-i18n="area">এলাকা</label>
-                <input id="prArea" type="text" data-i18n-ph="areaPh" placeholder="যেমন: বিরাটি, কলকাতা">
+                <input id="prArea" type="text" data-i18n-ph="areaPh" placeholder="যেমন: আপনার এলাকা, শহর — বা অনলাইন">
               </div>
               <div class="field">
                 <label for="prFees" data-i18n="feesLabel">মাসিক ফি (₹)</label>
@@ -839,16 +848,16 @@ nav.bottom-nav button.active{color:var(--indigo);background:var(--indigo-soft)}
 var I18N = {
 bn:{
   tagline:"শিক্ষক-ছাত্রের মিলনমেলা",
-  heroTitle:'পাড়ার সেরা <span class="hl">শিক্ষক</span> খুঁজুন, কিংবা নিজের <span class="hl">ছাত্র</span> খুঁজে নিন',
-  heroSub:"পশ্চিমবঙ্গের শিক্ষক, ছাত্র আর অভিভাবকদের নিজের জায়গা। শিক্ষকরা পোস্ট করেন তাঁদের পড়ানোর ধরন, ডেমো ভিডিও আর ফি — অভিভাবকরা সরাসরি যোগাযোগ করেন WhatsApp-এ।",
-  heroCardName:"Tr. অনির্বাণ চট্টোপাধ্যায়", heroCardMeta:"গণিত · বিরাটি · ১২ বছরের অভিজ্ঞতা",
-  heroCardText:"“মাধ্যমিক গণিতে ভয় নয় — প্রতিদিনের ছোট ছোট অনুশীলনেই ৯০+ নম্বর। প্রথম ডেমো ক্লাস সম্পূর্ণ ফ্রি!”",
-  loginTitle:"স্বাগতম!", loginSub:"Gmail দিয়ে লগইন করে ফিডে ঢুকুন — পোস্ট করুন, শিক্ষক খুঁজুন, সরাসরি কথা বলুন।",
-  gmailBtn:"Gmail দিয়ে লগইন করুন", iAmA:"আমি একজন", teacher:"শিক্ষক", guardian:"অভিভাবক",
+  heroTitle:'সেরা <span class="hl">শিক্ষক</span> খুঁজুন, কিংবা নিজের <span class="hl">ছাত্র</span> খুঁজে নিন',
+  heroSub:"শিক্ষক, ছাত্র আর অভিভাবকদের জন্য একটি সাধারণ প্ল্যাটফর্ম — যেখানেই থাকুন। শিক্ষকরা পোস্ট করেন তাঁদের পড়ানোর ধরন, ডেমো ভিডিও আর ফি; অভিভাবকরা সরাসরি যোগাযোগ করেন WhatsApp-এ।",
+  heroCardName:"Tr. অনির্বাণ চট্টোপাধ্যায়", heroCardMeta:"গণিত · ১২ বছরের অভিজ্ঞতা",
+  heroCardText:"“বোর্ড পরীক্ষার গণিতে ভয় নয় — প্রতিদিনের ছোট ছোট অনুশীলনেই ৯০+ নম্বর। প্রথম ডেমো ক্লাস সম্পূর্ণ ফ্রি!”",
+  loginTitle:"স্বাগতম!", loginSub:"Google দিয়ে লগইন করে ফিডে ঢুকুন — পোস্ট করুন, শিক্ষক খুঁজুন, সরাসরি কথা বলুন।",
+  gmailBtn:"Google দিয়ে লগইন করুন", iAmA:"আমি একজন", teacher:"শিক্ষক", guardian:"অভিভাবক",
   yourName:"আপনার নাম", namePh:"যেমন: সৌরভ দত্ত", enterApp:"Tutor Insight-এ ঢুকুন",
-  loginNote:"আপনার Gmail দিয়েই নিরাপদ লগইন — আলাদা পাসওয়ার্ড লাগবে না। প্রথমবার এলে ছোট্ট একটি প্রোফাইল বানাতে হবে।",
-  loginFoot:"বিরাটি · নিমতা · ব্যারাকপুর · দমদম · সল্টলেক · হাওড়া · বর্ধমান — সারা পশ্চিমবঙ্গ জুড়ে",
-  loginErr:"অনুগ্রহ করে নাম আর সঠিক Gmail ঠিকানা দিন।",
+  loginNote:"আপনার Google অ্যাকাউন্ট দিয়েই নিরাপদ লগইন — আলাদা পাসওয়ার্ড লাগবে না। প্রথমবার এলে ছোট্ট একটি প্রোফাইল বানাতে হবে।",
+  loginFoot:"শিক্ষক · ছাত্র · অভিভাবক — সবার জন্য একটি প্ল্যাটফর্ম",
+  loginErr:"অনুগ্রহ করে নাম আর সঠিক ইমেল ঠিকানা দিন।",
   safety:"অগ্রিম টাকা দেবেন না", safety2:"প্রথমে ডেমো ক্লাস নিন",
   navFeed:"ফিড", navCreate:"পোস্ট করুন", navTeachers:"শিক্ষক খুঁজুন", navProfile:"আমার প্রোফাইল",
   feedTitle:"ফিড", feedSub:"শিক্ষক আর অভিভাবকদের সর্বশেষ পোস্ট",
@@ -862,18 +871,18 @@ bn:{
   feedEmptyT:"এই ফিল্টারে কোনো পোস্ট নেই", feedEmpty:"অন্য বিষয় বেছে দেখুন, কিংবা প্রথম পোস্টটি আপনিই করুন!",
   copied:"পোস্টের লেখা কপি হয়েছে — যেখানে খুশি শেয়ার করুন!",
   createTitle:"পোস্ট করুন", createSub:"আপনার কথা ফিডে সবার কাছে পৌঁছে যাবে",
-  subject:"বিষয়", classLabel:"শ্রেণি", board:"বোর্ড", anyBoard:"যেকোনো বোর্ড", area:"এলাকা",
-  areaPh:"যেমন: বিরাটি, কলকাতা", feesLabel:"মাসিক ফি (₹)", budgetLabel:"মাসিক বাজেট (₹)",
+  subject:"বিষয়", classLabel:"শ্রেণি", board:"বোর্ড", anyBoard:"যেকোনো বোর্ড", area:"এলাকা / পড়ানোর মাধ্যম",
+  areaPh:"যেমন: আপনার এলাকা, শহর — বা অনলাইন", feesLabel:"মাসিক ফি (₹)", budgetLabel:"মাসিক বাজেট (₹)",
   postTextLabel:"আপনার পোস্ট", postTextPh:"নিজের পড়ানোর ধরন, সময়, অভিজ্ঞতা — যা বলতে চান লিখুন…",
   imageUrl:"ছবি — লিংক অথবা আপলোড (ঐচ্ছিক)", youtubeUrl:"YouTube ডেমো ভিডিওর লিংক (ঐচ্ছিক)",
   profileLink:"আপনার আসল প্রোফাইলের লিংক (ঐচ্ছিক)", profileLinkPh:"Facebook / YouTube / Instagram লিংক",
   profileLinkHint:"আসল প্রোফাইল যুক্ত থাকলে অভিভাবকদের আস্থা বাড়ে।",
-  publish:"পোস্ট প্রকাশ করুন", postErr:"বিষয়, এলাকা আর পোস্টের লেখা — এই তিনটি অবশ্যই দিন।",
+  publish:"পোস্ট প্রকাশ করুন", postErr:"বিষয়, এলাকা/মাধ্যম আর পোস্টের লেখা — এই তিনটি অবশ্যই দিন।",
   published:"আপনার পোস্ট ফিডে প্রকাশিত হয়েছে!",
   composerTeacher:"আপনি শিক্ষক হিসেবে পোস্ট করছেন — ছাত্র খুঁজছি",
   composerGuardian:"আপনি অভিভাবক হিসেবে পোস্ট করছেন — শিক্ষক খুঁজছি",
-  teachersTitle:"শিক্ষক খুঁজুন", teachersSub:"বিষয়, শ্রেণি আর এলাকা অনুযায়ী শিক্ষক বেছে নিন",
-  searchLabel:"খুঁজুন", searchPh:"নাম, এলাকা বা বিষয় লিখুন…",
+  teachersTitle:"শিক্ষক খুঁজুন", teachersSub:"বিষয়, শ্রেণি আর এলাকা বা পড়ানোর মাধ্যম অনুযায়ী শিক্ষক বেছে নিন",
+  searchLabel:"খুঁজুন", searchPh:"নাম, এলাকা/মাধ্যম বা বিষয় লিখুন…",
   allClasses:"সব শ্রেণি", viewProfile:"প্রোফাইল দেখুন", demoVideo:"ডেমো ভিডিও আছে",
   teachersEmptyT:"কোনো শিক্ষক পাওয়া গেল না", teachersEmpty:"খোঁজার শর্ত একটু বদলে আবার চেষ্টা করুন।",
   profileTitle:"আমার প্রোফাইল", profileSub:"এই তথ্যই অন্যরা আপনার প্রোফাইলে দেখতে পাবেন",
@@ -892,10 +901,11 @@ bn:{
   sampleTeacherToast:"এটি নমুনা প্রোফাইল — আসল শিক্ষকদের সঙ্গে WhatsApp-এ সরাসরি কথা বলা যাবে।",
   loading:"লোড হচ্ছে…",
   netError:"সার্ভারের সঙ্গে যোগাযোগ করা যাচ্ছে না। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
-  loginFailed:"লগইন করা যায়নি। আবার চেষ্টা করুন।", loggingIn:"Google-এ নিয়ে যাওয়া হচ্ছে…",
+  loginFailed:"লগইন করা যায়নি। আবার চেষ্টা করুন।", loggingIn:"Google দিয়ে লগইন হচ্ছে…",
+  googleLoading:"Google লগইন লোড হচ্ছে…", googleLoadFailed:"Google লগইন লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
   setupTitle:"আর এক ধাপ!", setupSub:"আপনার সম্পর্কে একটু জানান — তাহলেই ফিডে ঢুকতে পারবেন।",
   setupHello:"নমস্কার", startBtn:"শুরু করুন",
-  setupErr:"এলাকা আর সঠিক WhatsApp নম্বর দিন। শিক্ষক হলে বিষয়ও দিন।",
+  setupErr:"এলাকা/মাধ্যম আর সঠিক WhatsApp নম্বর দিন। শিক্ষক হলে বিষয়ও দিন।",
   saving:"সংরক্ষণ হচ্ছে…", publishing:"প্রকাশ হচ্ছে…",
   postFailed:"পোস্ট প্রকাশ করা যায়নি। আবার চেষ্টা করুন।",
   likeFailed:"লাইক সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
@@ -933,7 +943,7 @@ bn:{
   viewPhoto:"ছবি বড় করে দেখুন",
   shareProfile:"প্রোফাইল শেয়ার করুন", shareOnWhatsapp:"WhatsApp-এ শেয়ার করুন",
   profileLinkCopied:"প্রোফাইলের লিংক কপি হয়েছে!",
-  loginToContact:"যোগাযোগ করতে Gmail দিয়ে লগইন করুন",
+  loginToContact:"যোগাযোগ করতে Google দিয়ে লগইন করুন",
   profileNotFound:"এই প্রোফাইলটি পাওয়া যায়নি।",
   profileLoadFailed:"প্রোফাইল লোড করা যায়নি। আবার চেষ্টা করুন।",
   aiTitle:"AI দিয়ে সাজান", aiOpen:"খুলুন", aiBack:"← ফিরে যান",
@@ -981,16 +991,16 @@ bn:{
 },
 en:{
   tagline:"Where teachers meet students",
-  heroTitle:'Find the best <span class="hl">teacher</span> in your para — or find your next <span class="hl">student</span>',
-  heroSub:"West Bengal's own place for tuition teachers, students and guardians. Teachers post how they teach, demo videos and fees — guardians reach out directly on WhatsApp.",
-  heroCardName:"Tr. Anirban Chatterjee", heroCardMeta:"Mathematics · Birati · 12 years' experience",
-  heroCardText:"“No fear of Madhyamik maths — small daily practice is all it takes for 90+. First demo class is completely free!”",
-  loginTitle:"Welcome!", loginSub:"Log in with Gmail to enter the feed — post, find teachers, talk directly.",
-  gmailBtn:"Login with Gmail", iAmA:"I am a", teacher:"Teacher", guardian:"Guardian",
+  heroTitle:'Find the right <span class="hl">teacher</span> — or find your next <span class="hl">student</span>',
+  heroSub:"A standard platform for tuition teachers, students and guardians — wherever you are. Teachers post how they teach, demo videos and fees; guardians reach out directly on WhatsApp.",
+  heroCardName:"Tr. Anirban Chatterjee", heroCardMeta:"Mathematics · 12 years' experience",
+  heroCardText:"“No fear of board-exam maths — small daily practice is all it takes for 90+. First demo class is completely free!”",
+  loginTitle:"Welcome!", loginSub:"Sign in with Google to enter the feed — post, find teachers, talk directly.",
+  gmailBtn:"Continue with Google", iAmA:"I am a", teacher:"Teacher", guardian:"Guardian",
   yourName:"Your name", namePh:"e.g. Sourav Dutta", enterApp:"Enter Tutor Insight",
-  loginNote:"Secure login with your Gmail — no separate password. First time here? You will set up a short profile.",
-  loginFoot:"Birati · Nimta · Barrackpore · Dumdum · Salt Lake · Howrah · Bardhaman — all across West Bengal",
-  loginErr:"Please enter your name and a valid Gmail address.",
+  loginNote:"Secure sign-in with your Google account — no separate password. First time here? You will set up a short profile.",
+  loginFoot:"Teachers · Students · Guardians — one platform for everyone",
+  loginErr:"Please enter your name and a valid email address.",
   safety:"Never pay in advance", safety2:"Take a demo class first",
   navFeed:"Feed", navCreate:"Create Post", navTeachers:"Find Teachers", navProfile:"My Profile",
   feedTitle:"Feed", feedSub:"Latest posts from teachers and guardians",
@@ -1004,18 +1014,18 @@ en:{
   feedEmptyT:"No posts match this filter", feedEmpty:"Try another subject — or make the first post yourself!",
   copied:"Post text copied — share it anywhere!",
   createTitle:"Create Post", createSub:"Your post will reach everyone on the feed",
-  subject:"Subject", classLabel:"Class", board:"Board", anyBoard:"Any board", area:"Area",
-  areaPh:"e.g. Birati, Kolkata", feesLabel:"Monthly fees (₹)", budgetLabel:"Monthly budget (₹)",
+  subject:"Subject", classLabel:"Class", board:"Board", anyBoard:"Any board", area:"Area / teaching mode",
+  areaPh:"e.g. your area, city — or Online", feesLabel:"Monthly fees (₹)", budgetLabel:"Monthly budget (₹)",
   postTextLabel:"Your post", postTextPh:"How you teach, timings, experience — write whatever you want to say…",
   imageUrl:"Photo — link or upload (optional)", youtubeUrl:"YouTube demo video link (optional)",
   profileLink:"Your real profile link (optional)", profileLinkPh:"Facebook / YouTube / Instagram link",
   profileLinkHint:"A linked real profile builds guardians' trust.",
-  publish:"Publish post", postErr:"Please fill in subject, area and your post text.",
+  publish:"Publish post", postErr:"Please fill in subject, area/mode and your post text.",
   published:"Your post is live on the feed!",
   composerTeacher:"You are posting as a teacher — looking for students",
   composerGuardian:"You are posting as a guardian — looking for a teacher",
-  teachersTitle:"Find Teachers", teachersSub:"Choose a teacher by subject, class and area",
-  searchLabel:"Search", searchPh:"Type a name, area or subject…",
+  teachersTitle:"Find Teachers", teachersSub:"Choose a teacher by subject, class and area or teaching mode",
+  searchLabel:"Search", searchPh:"Type a name, area, mode or subject…",
   allClasses:"All classes", viewProfile:"View profile", demoVideo:"Demo video",
   teachersEmptyT:"No teachers found", teachersEmpty:"Try changing your search a little.",
   profileTitle:"My Profile", profileSub:"This is what others will see on your profile",
@@ -1034,10 +1044,11 @@ en:{
   sampleTeacherToast:"This is a sample profile — you can WhatsApp real teachers directly.",
   loading:"Loading…",
   netError:"Could not reach the server. Check your internet and try again.",
-  loginFailed:"Login failed. Please try again.", loggingIn:"Taking you to Google…",
+  loginFailed:"Login failed. Please try again.", loggingIn:"Signing in with Google…",
+  googleLoading:"Loading Google sign-in…", googleLoadFailed:"Google sign-in could not load. Check your internet and try again.",
   setupTitle:"One more step!", setupSub:"Tell us a little about yourself — then you are in.",
   setupHello:"Hello", startBtn:"Get started",
-  setupErr:"Please add your area and a valid WhatsApp number. Teachers, add your subjects too.",
+  setupErr:"Please add your area/mode and a valid WhatsApp number. Teachers, add your subjects too.",
   saving:"Saving…", publishing:"Publishing…",
   postFailed:"Your post could not be published. Please try again.",
   likeFailed:"Your like could not be saved. Please try again.",
@@ -1075,7 +1086,7 @@ en:{
   viewPhoto:"View photo full size",
   shareProfile:"Share Profile", shareOnWhatsapp:"Share on WhatsApp",
   profileLinkCopied:"Profile link copied!",
-  loginToContact:"Log in with Gmail to contact",
+  loginToContact:"Sign in with Google to contact",
   profileNotFound:"This profile could not be found.",
   profileLoadFailed:"The profile could not be loaded. Please try again.",
   aiTitle:"Create with AI", aiOpen:"Open", aiBack:"← Go back",
@@ -1122,10 +1133,9 @@ en:{
     chemistry:"Chemistry",biology:"Biology",histgeo:"History-Geography",computer:"Computer"}
 }};
 var SUBJECT_KEYS=["math","english","science","bengali","physics","chemistry","biology","histgeo","computer"];
-var AREAS={birati:{bn:"বিরাটি",en:"Birati"},nimta:{bn:"নিমতা",en:"Nimta"},
-  barrackpore:{bn:"ব্যারাকপুর",en:"Barrackpore"},dumdum:{bn:"দমদম",en:"Dumdum"},
-  saltlake:{bn:"সল্টলেক",en:"Salt Lake"},howrah:{bn:"হাওড়া",en:"Howrah"},
-  bardhaman:{bn:"বর্ধমান",en:"Bardhaman"},behala:{bn:"বেহালা",en:"Behala"}};
+var AREAS={online:{bn:"অনলাইন",en:"Online"},offline:{bn:"অফলাইন ব্যাচ",en:"Offline batches"},
+  home:{bn:"বাড়িতে গিয়ে পড়ানো",en:"Home tuition"},
+  hybrid:{bn:"অনলাইন ও অফলাইন",en:"Online & offline"}};
 </script>
 
 <script>
@@ -1133,122 +1143,122 @@ var AREAS={birati:{bn:"বিরাটি",en:"Birati"},nimta:{bn:"নিমত�
 /* ================= seed data ================= */
 var PEOPLE = {
   t1:{id:"t1",role:"teacher",initials:"AC",color:"linear-gradient(135deg,#4f46e5,#7c3aed)",
-    name:{bn:"অনির্বাণ চট্টোপাধ্যায়",en:"Anirban Chatterjee"},area:"birati",
+    name:{bn:"অনির্বাণ চট্টোপাধ্যায়",en:"Anirban Chatterjee"},area:"hybrid",
     subjects:["math"],classFrom:9,classTo:12,boards:["WBBSE","WBCHSE"],fees:1200,exp:12,rating:4.9,
     phone:"919000000101",video:"fNk_zzaMoSs",
-    bio:{bn:"যাদবপুর বিশ্ববিদ্যালয় থেকে গণিতে এম.এসসি। বিরাটি ও নিমতায় ১২ বছর ধরে মাধ্যমিক ও উচ্চমাধ্যমিক গণিত পড়াচ্ছি। প্রতি অধ্যায় শেষে ছোট পরীক্ষা, নিজের হাতে লেখা নোট আর পরীক্ষার আগে ১০টি মক টেস্ট — এই তিনেই আমার ছাত্ররা নিয়মিত ৯০+ পায়।",
-         en:"M.Sc. in Mathematics from Jadavpur University. Teaching Madhyamik and HS maths in Birati and Nimta for 12 years. A short test after every chapter, handwritten notes and 10 mock tests before the exam — that is how my students regularly score 90+."},
+    bio:{bn:"স্বনামধন্য বিশ্ববিদ্যালয় থেকে গণিতে এম.এসসি। ১২ বছর ধরে স্কুল ও বোর্ড পরীক্ষার গণিত পড়াচ্ছি — অফলাইন ও অনলাইন দুটোই। প্রতি অধ্যায় শেষে ছোট পরীক্ষা, নিজের হাতে লেখা নোট আর পরীক্ষার আগে ১০টি মক টেস্ট — এই তিনেই আমার ছাত্ররা নিয়মিত ৯০+ পায়।",
+         en:"M.Sc. in Mathematics from a reputed university. Teaching school and board-exam maths for 12 years, offline and online. A short test after every chapter, handwritten notes and 10 mock tests before the exam — that is how my students regularly score 90+."},
     links:{fb:"https://facebook.com/",yt:"https://youtube.com/"}},
   t2:{id:"t2",role:"teacher",initials:"PD",color:"linear-gradient(135deg,#db2777,#f59e0b)",
-    name:{bn:"প্রিয়াঙ্কা দাস",en:"Priyanka Das"},area:"nimta",
+    name:{bn:"প্রিয়াঙ্কা দাস",en:"Priyanka Das"},area:"home",
     subjects:["english"],classFrom:5,classTo:10,boards:["WBBSE","ICSE"],fees:800,exp:8,rating:4.8,
     phone:"919000000102",video:"",
-    bio:{bn:"ইংরেজি সাহিত্যে এম.এ, বি.এড। গ্রামারকে গল্পের মতো সহজ করে বোঝাই, প্রতি সপ্তাহে স্পোকেন ইংলিশের আলাদা সেশন। নিমতা, বিরাটি ও দুর্গানগরে বাড়ি গিয়ে পড়াই, অনলাইন ব্যাচও আছে।",
-         en:"M.A. in English Literature with B.Ed. I make grammar feel like a story, with a separate spoken-English session every week. Home tuition in Nimta, Birati and Durganagar, plus online batches."},
+    bio:{bn:"ইংরেজি সাহিত্যে এম.এ, বি.এড। গ্রামারকে গল্পের মতো সহজ করে বোঝাই, প্রতি সপ্তাহে স্পোকেন ইংলিশের আলাদা সেশন। বাড়ি গিয়ে পড়াই, অনলাইন ব্যাচও আছে।",
+         en:"M.A. in English Literature with B.Ed. I make grammar feel like a story, with a separate spoken-English session every week. Home tuition, plus online batches."},
     links:{ig:"https://instagram.com/",fb:"https://facebook.com/"}},
   t3:{id:"t3",role:"teacher",initials:"SR",color:"linear-gradient(135deg,#059669,#0ea5e9)",
-    name:{bn:"সুদীপ্ত রায়",en:"Sudipta Roy"},area:"barrackpore",
+    name:{bn:"সুদীপ্ত রায়",en:"Sudipta Roy"},area:"offline",
     subjects:["science"],classFrom:6,classTo:10,boards:["WBBSE"],fees:1000,exp:10,rating:4.7,
     phone:"919000000103",video:"",
-    bio:{bn:"ভৌতবিজ্ঞান ও জীবনবিজ্ঞান — দুটোই হাতে-কলমে পরীক্ষা দেখিয়ে পড়াই। ব্যারাকপুরে নিজের কোচিং সেন্টার, ছোট ব্যাচে মাত্র ৮ জন করে ছাত্র। বিজ্ঞান মডেল আর চার্ট দিয়ে প্রতিটি ধারণা পরিষ্কার করি।",
-         en:"Physical science and life science, both taught with hands-on experiments. My own coaching centre in Barrackpore with small batches of just 8 students. Every concept made clear with models and charts."},
+    bio:{bn:"ভৌতবিজ্ঞান ও জীবনবিজ্ঞান — দুটোই হাতে-কলমে পরীক্ষা দেখিয়ে পড়াই। নিজের কোচিং সেন্টারে ছোট ব্যাচে মাত্র ৮ জন করে ছাত্র। বিজ্ঞান মডেল আর চার্ট দিয়ে প্রতিটি ধারণা পরিষ্কার করি।",
+         en:"Physical science and life science, both taught with hands-on experiments. My own coaching centre with small batches of just 8 students. Every concept made clear with models and charts."},
     links:{yt:"https://youtube.com/"}},
   t4:{id:"t4",role:"teacher",initials:"DS",color:"linear-gradient(135deg,#1d4ed8,#06b6d4)",
-    name:{bn:"দেবাশিস সেন",en:"Debashis Sen"},area:"dumdum",
+    name:{bn:"দেবাশিস সেন",en:"Debashis Sen"},area:"hybrid",
     subjects:["physics"],classFrom:11,classTo:12,boards:["WBCHSE","CBSE"],fees:2000,exp:15,rating:4.9,
     phone:"919000000104",video:"WUvTyaaNkzM",
-    bio:{bn:"আইআইটি খড়গপুরের প্রাক্তনী, ১৫ বছর ধরে উচ্চমাধ্যমিক, JEE ও NEET পদার্থবিদ্যা পড়াচ্ছি। ডেরিভেশন মুখস্থ নয় — ধারণা থেকে শুরু করে সংখ্যাগত সমস্যা পর্যন্ত ধাপে ধাপে। দমদম ও অনলাইনে ব্যাচ।",
-         en:"IIT Kharagpur alumnus, teaching HS, JEE and NEET physics for 15 years. No mugging up derivations — from concept to numericals, step by step. Batches in Dumdum and online."},
+    bio:{bn:"আইআইটি-র প্রাক্তনী, ১৫ বছর ধরে বোর্ড পরীক্ষা, JEE ও NEET পদার্থবিদ্যা পড়াচ্ছি। ডেরিভেশন মুখস্থ নয় — ধারণা থেকে শুরু করে সংখ্যাগত সমস্যা পর্যন্ত ধাপে ধাপে। অফলাইন ও অনলাইনে ব্যাচ।",
+         en:"IIT alumnus, teaching board-exam, JEE and NEET physics for 15 years. No mugging up derivations — from concept to numericals, step by step. Offline and online batches."},
     links:{yt:"https://youtube.com/",fb:"https://facebook.com/"}},
   t5:{id:"t5",role:"teacher",initials:"MB",color:"linear-gradient(135deg,#b45309,#dc2626)",
-    name:{bn:"মৌমিতা ব্যানার্জি",en:"Moumita Banerjee"},area:"saltlake",
+    name:{bn:"মৌমিতা ব্যানার্জি",en:"Moumita Banerjee"},area:"hybrid",
     subjects:["bengali"],classFrom:5,classTo:12,boards:["WBBSE","WBCHSE"],fees:900,exp:9,rating:4.8,
     phone:"919000000105",video:"",
-    bio:{bn:"বাংলা সাহিত্যে এম.এ, বিশ্বভারতী। কবিতা-গল্পের ভাবসম্প্রসারণ থেকে ব্যাকরণ — উত্তর লেখার কৌশল শেখানোই আমার বিশেষত্ব। সল্টলেকে বাড়ি গিয়ে ও অনলাইনে পড়াই।",
-         en:"M.A. in Bengali Literature from Visva-Bharati. From poetry appreciation to grammar — teaching the craft of writing answers is my speciality. Home tuition in Salt Lake and online."},
+    bio:{bn:"বাংলা সাহিত্যে এম.এ। কবিতা-গল্পের ভাবসম্প্রসারণ থেকে ব্যাকরণ — উত্তর লেখার কৌশল শেখানোই আমার বিশেষত্ব। বাড়ি গিয়ে ও অনলাইনে পড়াই।",
+         en:"M.A. in Bengali Literature. From poetry appreciation to grammar — teaching the craft of writing answers is my speciality. Home tuition and online classes."},
     links:{fb:"https://facebook.com/"}},
   t6:{id:"t6",role:"teacher",initials:"AG",color:"linear-gradient(135deg,#0f766e,#84cc16)",
-    name:{bn:"অর্ণব ঘোষ",en:"Arnab Ghosh"},area:"howrah",
+    name:{bn:"অর্ণব ঘোষ",en:"Arnab Ghosh"},area:"offline",
     subjects:["chemistry"],classFrom:11,classTo:12,boards:["WBCHSE","CBSE"],fees:1800,exp:11,rating:4.7,
     phone:"919000000106",video:"FSyAehMdpyI",
-    bio:{bn:"রসায়নে এম.এসসি, ১১ বছরের অভিজ্ঞতা। অর্গানিক কেমিস্ট্রির বিক্রিয়াগুলো ছক আর গল্পে মনে রাখার কৌশল শেখাই। হাওড়া ময়দানের কাছে ব্যাচ, প্রতি রবিবার ডাউট-ক্লিয়ারিং ক্লাস ফ্রি।",
-         en:"M.Sc. in Chemistry with 11 years of experience. I teach tricks to remember organic reactions through charts and stories. Batches near Howrah Maidan, with a free doubt-clearing class every Sunday."},
+    bio:{bn:"রসায়নে এম.এসসি, ১১ বছরের অভিজ্ঞতা। অর্গানিক কেমিস্ট্রির বিক্রিয়াগুলো ছক আর গল্পে মনে রাখার কৌশল শেখাই। অফলাইন ব্যাচ, প্রতি রবিবার ডাউট-ক্লিয়ারিং ক্লাস ফ্রি।",
+         en:"M.Sc. in Chemistry with 11 years of experience. I teach tricks to remember organic reactions through charts and stories. Offline batches, with a free doubt-clearing class every Sunday."},
     links:{yt:"https://youtube.com/",ig:"https://instagram.com/"}},
   t7:{id:"t7",role:"teacher",initials:"RM",color:"linear-gradient(135deg,#6d28d9,#ec4899)",
-    name:{bn:"রাহুল মণ্ডল",en:"Rahul Mondal"},area:"bardhaman",
+    name:{bn:"রাহুল মণ্ডল",en:"Rahul Mondal"},area:"hybrid",
     subjects:["computer"],classFrom:8,classTo:12,boards:["WBCHSE","CBSE","ICSE"],fees:1500,exp:6,rating:4.6,
     phone:"919000000107",video:"aircAruvnKk",
-    bio:{bn:"কম্পিউটার সায়েন্সে বি.টেক। Python, Java আর ওয়েব ডেভেলপমেন্ট হাতে-কলমে প্রজেক্ট করিয়ে শেখাই। বর্ধমানে অফলাইন, সারা বাংলায় অনলাইন — ল্যাপটপ থাকলেই চলবে।",
-         en:"B.Tech in Computer Science. Python, Java and web development taught through real projects. Offline in Bardhaman, online across Bengal — all you need is a laptop."},
+    bio:{bn:"কম্পিউটার সায়েন্সে বি.টেক। Python, Java আর ওয়েব ডেভেলপমেন্ট হাতে-কলমে প্রজেক্ট করিয়ে শেখাই। অফলাইন ও অনলাইন দুটোই — ল্যাপটপ থাকলেই চলবে।",
+         en:"B.Tech in Computer Science. Python, Java and web development taught through real projects. Offline and online — all you need is a laptop."},
     links:{yt:"https://youtube.com/",ig:"https://instagram.com/"}},
   t8:{id:"t8",role:"teacher",initials:"IS",color:"linear-gradient(135deg,#15803d,#65a30d)",
-    name:{bn:"ঈশিতা সরকার",en:"Ishita Sarkar"},area:"behala",
+    name:{bn:"ঈশিতা সরকার",en:"Ishita Sarkar"},area:"hybrid",
     subjects:["biology"],classFrom:9,classTo:12,boards:["WBBSE","WBCHSE","CBSE"],fees:1400,exp:7,rating:4.8,
     phone:"919000000108",video:"",
-    bio:{bn:"জীববিদ্যায় এম.এসসি, NEET-এর জীববিদ্যা বিশেষজ্ঞ। ডায়াগ্রাম আঁকার অনুশীলন আর NCERT লাইন ধরে ধরে পড়ানো — বেহালা ও অনলাইনে ব্যাচ চলছে।",
-         en:"M.Sc. in Biology, NEET biology specialist. Diagram practice and line-by-line NCERT teaching — batches running in Behala and online."},
+    bio:{bn:"জীববিদ্যায় এম.এসসি, NEET-এর জীববিদ্যা বিশেষজ্ঞ। ডায়াগ্রাম আঁকার অনুশীলন আর NCERT লাইন ধরে ধরে পড়ানো — অফলাইন ও অনলাইনে ব্যাচ চলছে।",
+         en:"M.Sc. in Biology, NEET biology specialist. Diagram practice and line-by-line NCERT teaching — offline and online batches running."},
     links:{fb:"https://facebook.com/",yt:"https://youtube.com/"}},
   g1:{id:"g1",role:"guardian",initials:"KB",color:"linear-gradient(135deg,#be185d,#f97316)",
-    name:{bn:"কাকলি বিশ্বাস",en:"Kakoli Biswas"},area:"birati",phone:"919000000201",links:{}},
+    name:{bn:"কাকলি বিশ্বাস",en:"Kakoli Biswas"},area:"hybrid",phone:"919000000201",links:{}},
   g2:{id:"g2",role:"guardian",initials:"SP",color:"linear-gradient(135deg,#0369a1,#2dd4bf)",
-    name:{bn:"সন্দীপ পাল",en:"Sandip Pal"},area:"dumdum",phone:"919000000202",links:{}},
+    name:{bn:"সন্দীপ পাল",en:"Sandip Pal"},area:"hybrid",phone:"919000000202",links:{}},
   g3:{id:"g3",role:"guardian",initials:"FK",color:"linear-gradient(135deg,#a21caf,#6366f1)",
-    name:{bn:"ফারহানা খাতুন",en:"Farhana Khatun"},area:"saltlake",phone:"919000000203",links:{}}
+    name:{bn:"ফারহানা খাতুন",en:"Farhana Khatun"},area:"hybrid",phone:"919000000203",links:{}}
 };
 var POSTS=[
  {id:"p1",author:"t1",subject:"math",cls:"10",board:"WBBSE",fees:1200,likes:47,video:"fNk_zzaMoSs",
   time:{bn:"২ ঘণ্টা আগে",en:"2 hours ago"},
-  text:{bn:"মাধ্যমিক ২০২৭ ব্যাচে ভর্তি চলছে! বিরাটিতে সন্ধ্যা ৬টা ও ৮টার দুটি ব্যাচ — মাত্র ১০ জন করে। প্রতি অধ্যায় শেষে পরীক্ষা, নিজের নোট, আর শেষ ৩ মাসে ১০টি পূর্ণাঙ্গ মক টেস্ট। গত বছর আমার ১৪ জন ছাত্রের মধ্যে ১১ জন গণিতে ৯০-এর বেশি পেয়েছে। প্রথম ডেমো ক্লাস ফ্রি — এসে দেখে তারপর সিদ্ধান্ত নিন।",
-        en:"Admissions open for the Madhyamik 2027 batch! Two batches in Birati at 6 pm and 8 pm — only 10 students each. A test after every chapter, my own notes, and 10 full mock tests in the last 3 months. Last year 11 of my 14 students scored above 90 in maths. First demo class is free — come, see, then decide."},
+  text:{bn:"বোর্ড পরীক্ষা ২০২৭ ব্যাচে ভর্তি চলছে! সন্ধ্যা ৬টা ও ৮টার দুটি ব্যাচ — অফলাইন ও অনলাইন, মাত্র ১০ জন করে। প্রতি অধ্যায় শেষে পরীক্ষা, নিজের নোট, আর শেষ ৩ মাসে ১০টি পূর্ণাঙ্গ মক টেস্ট। গত বছর আমার ১৪ জন ছাত্রের মধ্যে ১১ জন গণিতে ৯০-এর বেশি পেয়েছে। প্রথম ডেমো ক্লাস ফ্রি — এসে দেখে তারপর সিদ্ধান্ত নিন।",
+        en:"Admissions open for the board-exam 2027 batch! Two batches at 6 pm and 8 pm, offline and online — only 10 students each. A test after every chapter, my own notes, and 10 full mock tests in the last 3 months. Last year 11 of my 14 students scored above 90 in maths. First demo class is free — come, see, then decide."},
   comments:[{by:"g1",text:{bn:"স্যার, আমার ছেলে দশম শ্রেণিতে পড়ে। সন্ধ্যা ৬টার ব্যাচে জায়গা আছে কি?",en:"Sir, my son is in Class 10. Is there a seat in the 6 pm batch?"}},
             {by:"t1",text:{bn:"আছে, দিদি। WhatsApp-এ মেসেজ করুন, ডেমো ক্লাসের দিন ঠিক করে দিচ্ছি।",en:"Yes, didi. Message me on WhatsApp and I will fix a demo class day."}}]},
  {id:"p2",author:"g1",subject:"math",cls:"10",board:"WBBSE",fees:1000,likes:12,video:"",
   time:{bn:"৩ ঘণ্টা আগে",en:"3 hours ago"},
-  text:{bn:"আমার ছেলে এবার মাধ্যমিক দেবে, বিরাটিতে থাকি। গণিতে একটু দুর্বল, বাড়িতে এসে পড়াবেন এমন শিক্ষক খুঁজছি — সপ্তাহে ৩ দিন, সন্ধ্যাবেলা। ধৈর্য ধরে বোঝান এমন কেউ হলে ভালো হয়। বাজেট মাসে ১,০০০ টাকার মধ্যে।",
-        en:"My son appears for Madhyamik this year; we live in Birati. He is a little weak in maths, so I am looking for a teacher who can come home — 3 days a week, in the evening. Someone patient would be ideal. Budget within ₹1,000 a month."},
-  comments:[{by:"t1",text:{bn:"দিদি, আমি বিরাটিতেই পড়াই। চাইলে একদিন ফ্রি ডেমো ক্লাস করে দেখতে পারেন।",en:"Didi, I teach in Birati itself. You can try a free demo class first if you like."}}]},
+  text:{bn:"আমার ছেলে এবার বোর্ড পরীক্ষা দেবে। গণিতে একটু দুর্বল, বাড়িতে এসে পড়াবেন এমন শিক্ষক খুঁজছি — সপ্তাহে ৩ দিন, সন্ধ্যাবেলা। ধৈর্য ধরে বোঝান এমন কেউ হলে ভালো হয়। বাজেট মাসে ১,০০০ টাকার মধ্যে।",
+        en:"My son appears for his board exam this year. He is a little weak in maths, so I am looking for a teacher who can come home — 3 days a week, in the evening. Someone patient would be ideal. Budget within ₹1,000 a month."},
+  comments:[{by:"t1",text:{bn:"দিদি, আমি এই বিষয়েই পড়াই। চাইলে একদিন ফ্রি ডেমো ক্লাস করে দেখতে পারেন।",en:"Didi, I teach this subject. You can try a free demo class first if you like."}}]},
  {id:"p3",author:"t4",subject:"physics",cls:"12",board:"WBCHSE",fees:2000,likes:63,video:"WUvTyaaNkzM",
   time:{bn:"৫ ঘণ্টা আগে",en:"5 hours ago"},
-  text:{bn:"পদার্থবিদ্যায় নম্বর কম ওঠে সূত্র মুখস্থ করতে গিয়ে। আমার ক্লাসে আগে ধারণা, তারপর সূত্র নিজে থেকে বেরিয়ে আসে। উচ্চমাধ্যমিক + JEE/NEET-এর নতুন ব্যাচ দমদমে শুরু হচ্ছে আগামী সোমবার থেকে। নিচের ডেমো ভিডিওতে আমার পড়ানোর ধরন দেখে নিন।",
-        en:"Physics marks suffer when you mug up formulas. In my class, concept comes first — the formula then falls out on its own. A new HS + JEE/NEET batch starts in Dumdum next Monday. Watch the demo video below to see how I teach."},
+  text:{bn:"পদার্থবিদ্যায় নম্বর কম ওঠে সূত্র মুখস্থ করতে গিয়ে। আমার ক্লাসে আগে ধারণা, তারপর সূত্র নিজে থেকে বেরিয়ে আসে। বোর্ড পরীক্ষা + JEE/NEET-এর নতুন ব্যাচ শুরু হচ্ছে আগামী সোমবার থেকে — অফলাইন ও অনলাইন দুটোই। নিচের ডেমো ভিডিওতে আমার পড়ানোর ধরন দেখে নিন।",
+        en:"Physics marks suffer when you mug up formulas. In my class, concept comes first — the formula then falls out on its own. A new board-exam + JEE/NEET batch starts next Monday, offline and online. Watch the demo video below to see how I teach."},
   comments:[{by:"g2",text:{bn:"স্যার, আমার মেয়ে দ্বাদশ শ্রেণিতে, NEET দেবে। অনলাইনে পড়া যাবে?",en:"Sir, my daughter is in Class 12 and will sit for NEET. Can she join online?"}},
             {by:"t4",text:{bn:"অবশ্যই যাবে। অনলাইন ব্যাচ সন্ধ্যা ৭টায়, রেকর্ডিংও পাবেন।",en:"Of course. The online batch is at 7 pm, and recordings are included."}}]},
  {id:"p4",author:"t2",subject:"english",cls:"8",board:"WBBSE",fees:800,likes:29,video:"",
   pattern:{big:"Grammar",small:{bn:"গল্পের মতো সহজ করে",en:"as easy as a story"},bg:"linear-gradient(135deg,#db2777,#f59e0b)"},
   time:{bn:"৮ ঘণ্টা আগে",en:"8 hours ago"},
-  text:{bn:"ইংরেজি গ্রামারে ভয়? আমার ছাত্ররা Tense শেখে গল্প শুনতে শুনতে! পঞ্চম থেকে দশম শ্রেণি, নিমতা-বিরাটিতে বাড়ি গিয়ে পড়াই, অনলাইন ব্যাচও আছে। প্রতি শনিবার স্পোকেন ইংলিশের ফ্রি সেশন সবার জন্য খোলা।",
-        en:"Afraid of English grammar? My students learn tenses while listening to stories! Classes 5 to 10, home tuition in Nimta-Birati, online batches too. Every Saturday, a free spoken-English session open to all."},
+  text:{bn:"ইংরেজি গ্রামারে ভয়? আমার ছাত্ররা Tense শেখে গল্প শুনতে শুনতে! পঞ্চম থেকে দশম শ্রেণি, বাড়ি গিয়ে পড়াই, অনলাইন ব্যাচও আছে। প্রতি শনিবার স্পোকেন ইংলিশের ফ্রি সেশন সবার জন্য খোলা।",
+        en:"Afraid of English grammar? My students learn tenses while listening to stories! Classes 5 to 10, home tuition and online batches. Every Saturday, a free spoken-English session open to all."},
   comments:[]},
  {id:"p5",author:"t6",subject:"chemistry",cls:"11",board:"WBCHSE",fees:1800,likes:38,video:"FSyAehMdpyI",
   time:{bn:"১২ ঘণ্টা আগে",en:"12 hours ago"},
-  text:{bn:"অর্গানিক কেমিস্ট্রির ৪০টা বিক্রিয়া মনে রাখা কঠিন? ছক আর গল্পে সাজালে এক সপ্তাহেই হয়ে যায়। একাদশ-দ্বাদশ শ্রেণির রসায়ন ব্যাচ হাওড়া ময়দানের কাছে, রবিবার ডাউট ক্লাস ফ্রি। ডেমো ভিডিও দেখে পছন্দ হলে WhatsApp করুন।",
-        en:"Hard to remember 40 organic reactions? Arranged in charts and stories, it takes just a week. Chemistry batches for Classes 11–12 near Howrah Maidan, free doubt class on Sundays. Watch the demo and WhatsApp me if you like it."},
+  text:{bn:"অর্গানিক কেমিস্ট্রির ৪০টা বিক্রিয়া মনে রাখা কঠিন? ছক আর গল্পে সাজালে এক সপ্তাহেই হয়ে যায়। একাদশ-দ্বাদশ শ্রেণির রসায়ন ব্যাচ চলছে, রবিবার ডাউট ক্লাস ফ্রি। ডেমো ভিডিও দেখে পছন্দ হলে WhatsApp করুন।",
+        en:"Hard to remember 40 organic reactions? Arranged in charts and stories, it takes just a week. Chemistry batches for Classes 11–12, with a free doubt class on Sundays. Watch the demo and WhatsApp me if you like it."},
   comments:[{by:"g3",text:{bn:"খুব সুন্দর বোঝানো! আমার ভাইয়ের জন্য যোগাযোগ করব।",en:"Explained beautifully! I will contact you for my brother."}}]},
  {id:"p6",author:"g2",subject:"physics",cls:"12",board:"WBCHSE",fees:2500,likes:9,video:"",
   time:{bn:"১ দিন আগে",en:"1 day ago"},
-  text:{bn:"মেয়ে দ্বাদশ শ্রেণিতে পড়ে, NEET-এর প্রস্তুতি নিচ্ছে। দমদমের কাছাকাছি পদার্থবিদ্যা ও রসায়নের ভালো শিক্ষক খুঁজছি — অনলাইন হলেও চলবে, তবে সপ্তাহে অন্তত একদিন অফলাইন ডাউট ক্লাস চাই। দুটি বিষয়ে মিলিয়ে বাজেট মাসে ২,৫০০ টাকা।",
-        en:"My daughter is in Class 12, preparing for NEET. Looking for a good physics and chemistry teacher near Dumdum — online is fine, but we want at least one offline doubt class a week. Combined budget ₹2,500 a month for both subjects."},
+  text:{bn:"মেয়ে দ্বাদশ শ্রেণিতে পড়ে, NEET-এর প্রস্তুতি নিচ্ছে। পদার্থবিদ্যা ও রসায়নের ভালো শিক্ষক খুঁজছি — অনলাইন হলেও চলবে, তবে সপ্তাহে অন্তত একদিন অফলাইন ডাউট ক্লাস চাই। দুটি বিষয়ে মিলিয়ে বাজেট মাসে ২,৫০০ টাকা।",
+        en:"My daughter is in Class 12, preparing for NEET. Looking for a good physics and chemistry teacher — online is fine, but we want at least one offline doubt class a week. Combined budget ₹2,500 a month for both subjects."},
   comments:[]},
  {id:"p7",author:"t3",subject:"science",cls:"9",board:"WBBSE",fees:1000,likes:24,video:"",
   pattern:{big:"H₂O · F=ma",small:{bn:"হাতে-কলমে বিজ্ঞান",en:"science, hands-on"},bg:"linear-gradient(135deg,#059669,#0ea5e9)"},
   time:{bn:"১ দিন আগে",en:"1 day ago"},
-  text:{bn:"বিজ্ঞান শুধু বই পড়ে হয় না — পরীক্ষা করে দেখতে হয়! ব্যারাকপুরে আমার সেন্টারে ষষ্ঠ থেকে দশম শ্রেণির ভৌত ও জীবনবিজ্ঞান, ছোট ব্যাচে মাত্র ৮ জন। মডেল, চার্ট আর ছোট ছোট পরীক্ষায় প্রতিটি অধ্যায় জলের মতো পরিষ্কার।",
-        en:"Science is not learnt from books alone — you have to experiment! At my centre in Barrackpore, physical and life science for Classes 6 to 10, in small batches of just 8. Models, charts and small experiments make every chapter crystal clear."},
-  comments:[{by:"g1",text:{bn:"ব্যারাকপুর স্টেশন থেকে কত দূর, স্যার?",en:"How far from Barrackpore station, sir?"}}]},
+  text:{bn:"বিজ্ঞান শুধু বই পড়ে হয় না — পরীক্ষা করে দেখতে হয়! আমার সেন্টারে ষষ্ঠ থেকে দশম শ্রেণির ভৌত ও জীবনবিজ্ঞান, ছোট ব্যাচে মাত্র ৮ জন। মডেল, চার্ট আর ছোট ছোট পরীক্ষায় প্রতিটি অধ্যায় জলের মতো পরিষ্কার।",
+        en:"Science is not learnt from books alone — you have to experiment! At my centre, physical and life science for Classes 6 to 10, in small batches of just 8. Models, charts and small experiments make every chapter crystal clear."},
+  comments:[{by:"g1",text:{bn:"সেন্টারটি কোথায়, স্যার? অনলাইনেও পড়া যাবে কি?",en:"Where is the centre, sir? Can my child join online too?"}}]},
  {id:"p8",author:"t5",subject:"bengali",cls:"12",board:"WBCHSE",fees:900,likes:31,video:"",
   time:{bn:"২ দিন আগে",en:"2 days ago"},
-  text:{bn:"বাংলায় ৯০ পাওয়া সবচেয়ে সহজ — শুধু উত্তর লেখার কৌশলটা জানতে হয়। কবিতার ভাব, গল্পের চরিত্র বিশ্লেষণ, ব্যাকরণের শর্টকাট — সব নিজের নোটে সাজিয়ে দিই। সল্টলেকে বাড়ি গিয়ে ও অনলাইনে, পঞ্চম থেকে দ্বাদশ শ্রেণি।",
-        en:"Scoring 90 in Bengali is the easiest — you just need to know how to write answers. Poem themes, character analysis, grammar shortcuts — all arranged in my own notes. Home tuition in Salt Lake and online, Classes 5 to 12."},
+  text:{bn:"বাংলায় ৯০ পাওয়া সবচেয়ে সহজ — শুধু উত্তর লেখার কৌশলটা জানতে হয়। কবিতার ভাব, গল্পের চরিত্র বিশ্লেষণ, ব্যাকরণের শর্টকাট — সব নিজের নোটে সাজিয়ে দিই। বাড়ি গিয়ে ও অনলাইনে, পঞ্চম থেকে দ্বাদশ শ্রেণি।",
+        en:"Scoring 90 in Bengali is the easiest — you just need to know how to write answers. Poem themes, character analysis, grammar shortcuts — all arranged in my own notes. Home tuition and online classes, Classes 5 to 12."},
   comments:[]},
  {id:"p9",author:"g3",subject:"english",cls:"7",board:"CBSE",fees:1200,likes:7,video:"",
   time:{bn:"২ দিন আগে",en:"2 days ago"},
-  text:{bn:"আমার মেয়ে সল্টলেকে CBSE স্কুলে সপ্তম শ্রেণিতে পড়ে। ইংরেজি ও সামাজিক বিজ্ঞানের জন্য সপ্তাহে ৪ দিন বাড়িতে এসে পড়াবেন এমন শিক্ষিকা খুঁজছি। মেয়ে একটু লাজুক, তাই ধৈর্যশীল কেউ হলে খুব ভালো হয়।",
-        en:"My daughter studies in Class 7 at a CBSE school in Salt Lake. Looking for a teacher who can come home 4 days a week for English and social science. She is a little shy, so someone patient would be wonderful."},
-  comments:[{by:"t2",text:{bn:"আমি নিমতা থেকে সল্টলেকে অনলাইনে পড়াই, চাইলে এক সপ্তাহ ট্রায়াল দিতে পারেন।",en:"I teach online to Salt Lake from Nimta — you can try a one-week trial if you like."}}]},
+  text:{bn:"আমার মেয়ে CBSE স্কুলে সপ্তম শ্রেণিতে পড়ে। ইংরেজি ও সামাজিক বিজ্ঞানের জন্য সপ্তাহে ৪ দিন বাড়িতে এসে পড়াবেন এমন শিক্ষিকা খুঁজছি। মেয়ে একটু লাজুক, তাই ধৈর্যশীল কেউ হলে খুব ভালো হয়।",
+        en:"My daughter studies in Class 7 at a CBSE school. Looking for a teacher who can come home 4 days a week for English and social science. She is a little shy, so someone patient would be wonderful."},
+  comments:[{by:"t2",text:{bn:"আমি অনলাইনে পড়াই, চাইলে এক সপ্তাহ ট্রায়াল দিতে পারেন।",en:"I teach online — you can try a one-week trial if you like."}}]},
  {id:"p10",author:"t7",subject:"computer",cls:"11",board:"CBSE",fees:1500,likes:42,video:"aircAruvnKk",
   time:{bn:"৩ দিন আগে",en:"3 days ago"},
-  text:{bn:"Python শেখা মানে শুধু বইয়ের প্রোগ্রাম নয় — নিজের গেম, নিজের ওয়েবসাইট বানানো! অষ্টম থেকে দ্বাদশ শ্রেণির কম্পিউটার ব্যাচ বর্ধমানে অফলাইন, সারা বাংলায় অনলাইন। প্রতি মাসে একটি করে প্রজেক্ট, অভিভাবকদের জন্য প্রোগ্রেস রিপোর্ট।",
-        en:"Learning Python is not just textbook programs — it is building your own game, your own website! Computer batches for Classes 8 to 12, offline in Bardhaman and online across Bengal. One project every month, with progress reports for guardians."},
+  text:{bn:"Python শেখা মানে শুধু বইয়ের প্রোগ্রাম নয় — নিজের গেম, নিজের ওয়েবসাইট বানানো! অষ্টম থেকে দ্বাদশ শ্রেণির কম্পিউটার ব্যাচ অফলাইন ও অনলাইনে। প্রতি মাসে একটি করে প্রজেক্ট, অভিভাবকদের জন্য প্রোগ্রেস রিপোর্ট।",
+        en:"Learning Python is not just textbook programs — it is building your own game, your own website! Computer batches for Classes 8 to 12, offline and online. One project every month, with progress reports for guardians."},
   comments:[{by:"g2",text:{bn:"ছেলে নবম শ্রেণিতে, ল্যাপটপ আছে। অনলাইন ব্যাচ কখন হয়?",en:"My son is in Class 9 and has a laptop. When is the online batch?"}}]}
 ];
 POSTS.forEach(function(p){p.sample=true});
@@ -2312,7 +2322,7 @@ function deriveTeacherBoards(){
   });
 }
 function renderLoginMode(){
-  var form=$("#setupForm"), gmail=$("#gmailBtn");
+  var form=$("#setupForm"), gmail=$("#googleLoginWrap");
   if(!form||!gmail) return;
   if(setupMode){
     gmail.style.display="none";
@@ -2325,8 +2335,136 @@ function renderLoginMode(){
   }else{
     gmail.style.display="";
     form.hidden=true;
+    renderGoogleButton(false);
   }
 }
+
+/* ================= Google Identity Services login =================
+   ID-token flow (like MockEngine): Google's account chooser shows the
+   "Tutor Insight" app name instead of the Supabase domain. The hashed
+   nonce goes to Google; the raw nonce goes to Supabase with the ID token. */
+var GOOGLE_CLIENT_ID="321883309707-jj76qq7s1vtgsbk9opel3qlutvui5kb2.apps.googleusercontent.com";
+var googleRawNonce=null, googleInitPromise=null, googleScriptPromise=null;
+var googleRenderedLang=null, googleRenderedWidth=0;
+function makeRawNonce(){
+  var bytes=new Uint8Array(16);
+  window.crypto.getRandomValues(bytes);
+  return Array.prototype.map.call(bytes,function(b){
+    return ("0"+b.toString(16)).slice(-2);
+  }).join("");
+}
+async function sha256Hex(value){
+  var data=new TextEncoder().encode(value);
+  var hash=await window.crypto.subtle.digest("SHA-256",data);
+  return Array.prototype.map.call(new Uint8Array(hash),function(b){
+    return ("0"+b.toString(16)).slice(-2);
+  }).join("");
+}
+function googleStatus(msg){
+  var el=$("#googleStatus");
+  if(!el) return;
+  el.textContent=msg||"";
+  el.hidden=!msg;
+}
+function loadGoogleScript(){
+  if(window.google&&window.google.accounts&&window.google.accounts.id)
+    return Promise.resolve();
+  if(googleScriptPromise) return googleScriptPromise;
+  googleScriptPromise=new Promise(function(resolve,reject){
+    var settled=false;
+    var timer=setTimeout(function(){
+      if(settled) return; settled=true; googleScriptPromise=null;
+      reject(new Error("Google Identity Services load timed out"));
+    },12000);
+    var script=document.createElement("script");
+    script.src="https://accounts.google.com/gsi/client";
+    script.async=true; script.defer=true;
+    script.onload=function(){
+      if(settled) return; settled=true; clearTimeout(timer);
+      if(window.google&&window.google.accounts&&window.google.accounts.id) resolve();
+      else{ googleScriptPromise=null; reject(new Error("Google Identity Services unavailable")); }
+    };
+    script.onerror=function(){
+      if(settled) return; settled=true; clearTimeout(timer);
+      googleScriptPromise=null;
+      reject(new Error("Google Identity Services failed to load"));
+    };
+    document.head.appendChild(script);
+  });
+  return googleScriptPromise;
+}
+function initGoogleSignIn(freshNonce){
+  if(googleInitPromise&&!freshNonce) return googleInitPromise;
+  googleInitPromise=(async function(){
+    await loadGoogleScript();
+    if(!googleRawNonce||freshNonce) googleRawNonce=makeRawNonce();
+    var hashedNonce=await sha256Hex(googleRawNonce);
+    window.google.accounts.id.initialize({
+      client_id:GOOGLE_CLIENT_ID,
+      callback:handleGoogleCredential,
+      nonce:hashedNonce,
+      ux_mode:"popup",
+      auto_select:false,
+      cancel_on_tap_outside:true
+    });
+  })();
+  googleInitPromise.catch(function(){ googleInitPromise=null; });
+  return googleInitPromise;
+}
+function renderGoogleButton(force){
+  var container=$("#googleBtn"), login=$("#loginScreen");
+  if(!container||setupMode) return;
+  if(login&&login.style.display==="none"){ googleRenderedLang=null; return; }
+  if(!force&&googleRenderedLang===lang&&container.childNodes.length) return;
+  initGoogleSignIn(false).then(function(){
+    if(setupMode||(login&&login.style.display==="none")){ googleRenderedLang=null; return; }
+    var width=Math.max(240,Math.min(400,container.clientWidth||400));
+    container.innerHTML="";
+    window.google.accounts.id.renderButton(container,{
+      theme:"outline",size:"large",type:"standard",text:"continue_with",
+      shape:"pill",logo_alignment:"left",width:width,
+      locale:lang==="bn"?"bn":"en"
+    });
+    googleRenderedLang=lang; googleRenderedWidth=width;
+    var fallback=$("#gmailBtn");
+    if(fallback) fallback.hidden=true;
+    googleStatus("");
+  }).catch(function(e){
+    console.warn(e);
+    googleRenderedLang=null;
+    var fallback=$("#gmailBtn");
+    if(fallback) fallback.hidden=false;
+    googleStatus(t("googleLoadFailed"));
+  });
+}
+async function handleGoogleCredential(response){
+  if(!sb){ toast(t("netError")); return; }
+  if(!response||!response.credential){ toast(t("loginFailed")); return; }
+  googleStatus(t("loggingIn"));
+  try{
+    var res=await sb.auth.signInWithIdToken({
+      provider:"google",token:response.credential,nonce:googleRawNonce
+    });
+    if(res.error) throw res.error;
+    googleStatus("");
+    if(res.data&&res.data.session) handleSession(res.data.session);
+  }catch(e){
+    console.error(e);
+    googleStatus("");
+    toast(t("loginFailed"));
+    /* fresh nonce for the next attempt, in case the nonce was the problem */
+    googleInitPromise=null;
+    initGoogleSignIn(true).then(function(){ renderGoogleButton(true); })
+      .catch(function(err){ console.error(err); });
+  }
+}
+window.addEventListener("resize",function(){
+  var container=$("#googleBtn"), login=$("#loginScreen");
+  if(!container||setupMode||(login&&login.style.display==="none")) return;
+  var width=Math.max(240,Math.min(400,container.clientWidth||400));
+  if(googleRenderedLang===lang&&Math.abs(width-googleRenderedWidth)>24)
+    renderGoogleButton(true);
+});
 function showLoginScreen(){
   $("#app").hidden=true;
   $("#loginScreen").style.display="";
@@ -2467,7 +2605,7 @@ var AI_OPTS={
   textLang:[
     {k:"bn",bn:"বাংলা",en:"Bengali",p:"Bengali (বাংলা)"},
     {k:"en",bn:"English",en:"English",p:"English"},
-    {k:"mixed",bn:"মিশ্র (বাংলা+English)",en:"Mixed (Bengali+English)",p:"a natural mix of Bengali and English, the way people in West Bengal actually speak"}],
+    {k:"mixed",bn:"মিশ্র (বাংলা+English)",en:"Mixed (Bengali+English)",p:"a natural mix of Bengali and English, the way people naturally speak"}],
   posterLang:[
     {k:"bn",bn:"বাংলা",en:"Bengali",p:"Bengali (বাংলা) only"},
     {k:"en",bn:"English",en:"English",p:"English only"},
@@ -3002,22 +3140,10 @@ $$("#roleFilter [data-rf]").forEach(function(b){
   $("#"+id).addEventListener("input",renderTeachers);
   $("#"+id).addEventListener("change",renderTeachers);
 });
-$("#gmailBtn").addEventListener("click",async function(){
-  if(!sb){ toast(t("netError")); return; }
-  var btn=this, label=btn.querySelector("[data-i18n]");
-  btn.disabled=true;
-  if(label) label.textContent=t("loggingIn");
-  try{
-    var res=await sb.auth.signInWithOAuth({provider:"google",
-      options:{redirectTo:window.location.origin+window.location.pathname+
-        (deepTeacherId?"?teacher="+encodeURIComponent(deepTeacherId):"")}});
-    if(res.error) throw res.error;
-  }catch(e){
-    console.error(e);
-    btn.disabled=false;
-    if(label) label.textContent=t("gmailBtn");
-    toast(t("loginFailed"));
-  }
+$("#gmailBtn").addEventListener("click",function(){
+  this.hidden=true;
+  googleStatus(t("googleLoading"));
+  renderGoogleButton(true);
 });
 $$("#rolePick [data-role]").forEach(function(b){
   b.addEventListener("click",function(){
@@ -3065,6 +3191,8 @@ $("#logoutBtn").addEventListener("click",async function(){
     }
     btn.disabled=false;
   }
+  if(window.google&&window.google.accounts&&window.google.accounts.id)
+    window.google.accounts.id.disableAutoSelect();
   var oldId=user?user.id:null;
   user=null; profile=null; authUser=null; setupMode=false;
   sessionHandledFor=null; realPosts=[]; liked={}; openComments={};
